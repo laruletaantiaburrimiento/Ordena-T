@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordena-T</title>
+  <meta name="description" content="Ordena-T: ordena tus gastos, calcula el impacto del alza del combustible y crea un plan simple para que el mes te alcance." />
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --bg2:#eef4ff;
+      --card:#ffffff;
+      --text:#172033;
+      --muted:#667085;
+      --primary:#0f62fe;
+      --primary-dark:#0b4ecc;
+      --green:#22a05a;
+      --green-soft:#edf9f1;
+      --yellow:#f5b300;
+      --yellow-soft:#fff8e8;
+      --red:#d64545;
+      --red-soft:#fff1f1;
+      --border:#dbe3ee;
+      --shadow:0 18px 40px rgba(15,98,254,.10);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg2) 0%, var(--bg) 100%);
+    }
+    .container{
+      width:min(1180px, calc(100% - 24px));
+      margin:0 auto;
+    }
+    .section{margin:22px 0}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .muted{color:var(--muted)}
+    .logo{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      font-size:30px;
+      letter-spacing:-.02em;
+    }
+    .logo-icon{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary), #6aa8ff);
+      color:#fff;font-size:22px;
+      box-shadow:0 12px 24px rgba(15,98,254,.18);
+    }
+    .logo-text .a{color:var(--primary)}
+    .logo-text .b{color:var(--green)}
+    .hero{
+      padding:28px 0 8px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background:linear-gradient(135deg,#0f62fe 0%,#5c9cff 100%);
+      color:#fff;
+      border-radius:28px;
+      padding:30px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .hero h1{
+      margin:14px 0 10px;
+      font-size:clamp(32px,4.8vw,52px);
+      line-height:1.02;
+      letter-spacing:-.03em;
+    }
+    .hero p{
+      margin:0;
+      line-height:1.58;
+      max-width:760px;
+      opacity:.96;
+    }
+    .hero-badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:18px 0 0;
+    }
+    .badge{
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:14px;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.22);
+    }
+    .price-strip{
+      margin-top:20px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:12px;
+    }
+    .price{
+      background:#fff;
+      color:var(--primary);
+      font-weight:800;
+      border-radius:999px;
+      padding:12px 18px;
+      font-size:18px;
+    }
+    .cta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    .btn{
+      border:none;
+      border-radius:14px;
+      padding:13px 16px;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+    .btn-primary{background:#fff;color:var(--primary)}
+    .btn-secondary{background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.24)}
+    .btn-blue{background:var(--primary);color:#fff}
+    .btn-blue:hover{background:var(--primary-dark)}
+    .btn-soft{background:#eef4ff;color:var(--primary)}
+    .btn-danger{background:#fff1f1;color:var(--red)}
+    .mockup{
+      background:linear-gradient(180deg,#ffffff 0%, #f7fbff 100%);
+      border-radius:28px;
+      padding:18px;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .phone{
+      width:min(320px, 100%);
+      background:#0d1220;
+      border-radius:34px;
+      padding:12px;
+      box-shadow:0 20px 40px rgba(13,18,32,.22);
+    }
+    .phone-screen{
+      background:#fff;
+      border-radius:24px;
+      padding:16px;
+      min-height:560px;
+    }
+    .phone-top{
+      width:120px;
+      height:22px;
+      background:#0d1220;
+      border-radius:999px;
+      margin:0 auto 14px;
+    }
+    .screen-brand{
+      font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;
+    }
+    .screen-brand .a{color:var(--primary)}
+    .screen-brand .b{color:var(--green)}
+    .mini-pill{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    .mini-red{background:var(--red-soft); color:#952727}
+    .mini-green{background:var(--green-soft); color:#166534}
+    .mini-card{
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      background:#fbfdff;
+      margin-bottom:10px;
+    }
+    .mini-big{
+      font-size:28px;
+      font-weight:800;
+      line-height:1.05;
+      margin:6px 0 8px;
+      letter-spacing:-.03em;
+    }
+    .mini-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .mini-metric{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background:#fff;
+    }
+    .mini-metric small{display:block;color:var(--muted);margin-bottom:6px}
+    .mini-metric strong{font-size:18px}
+    .info-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+    }
+    .info-card h3{
+      margin:0 0 8px;
+      font-size:18px;
+    }
+    .info-card p{margin:0; line-height:1.55}
+    .kicker{
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:12px;
+      font-weight:800;
+      color:var(--primary);
+      margin-bottom:8px;
+    }
+    .app-layout{
+      display:grid;
+      grid-template-columns:1.2fr .9fr;
+      gap:18px;
+      align-items:start;
+    }
+    .stack{display:grid;gap:18px}
+    .card h2{margin:0 0 10px; font-size:22px; letter-spacing:-.02em}
+    .sub{margin:0 0 16px; line-height:1.52; color:var(--muted)}
+    .tip-box,.soft-box,.danger-box{
+      border-radius:18px; padding:14px; line-height:1.55; border:1px solid;
+    }
+    .tip-box{background:#fff9eb; color:#6d4c00; border-color:#ffe2a8}
+    .soft-box{background:#eef4ff; color:#214c8f; border-color:#d7e4ff}
+    .danger-box{background:#fff3f2; color:#8f1d18; border-color:#ffd3cf}
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:14px;
+    }
+    .field{display:flex; flex-direction:column; gap:7px}
+    .field label{font-size:14px; color:var(--muted); font-weight:700}
+    .field input,.field select{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      font-size:15px;
+      outline:none;
+      background:#fff;
+      color:var(--text);
+    }
+    .field input:focus,.field select:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(15,98,254,.12);
+    }
+    .readonly{background:#f6f8fb !important}
+    .full{grid-column:1 / -1}
+    .btn-row{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;
+    }
+    .summary-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+    }
+    .metric{
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      background:#fbfdff;
+    }
+    .metric small{display:block;color:var(--muted); margin-bottom:6px}
+    .metric strong{font-size:24px; line-height:1.1}
+    .progress-wrap{margin-top:12px}
+    .progress-bar{
+      width:100%; height:14px; background:#e7eef8; border-radius:999px; overflow:hidden;
+    }
+    .progress-fill{
+      height:100%; width:0%;
+      background:linear-gradient(90deg, var(--green), #85e0a9);
+      transition:width .25s ease;
+    }
+    .list{display:grid; gap:10px; margin-top:10px}
+    .item{
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px 14px;
+      background:#fcfdff;
+    }
+    .item-title{font-weight:800; margin-bottom:4px}
+    .item-sub{font-size:13px; color:var(--muted); line-height:1.45}
+    .item-right{text-align:right; font-weight:800; white-space:nowrap}
+    .status-box{
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:16px;
+      background:#fbfdff;
+    }
+    .status-pill{
+      display:inline-flex; align-items:center;
+      border-radius:999px; padding:10px 14px;
+      font-size:14px; font-weight:800; margin-bottom:12px;
+      border:1px solid;
+    }
+    .status-green{background:var(--green-soft); color:#166534; border-color:#b7e4c7}
+    .status-yellow{background:var(--yellow-soft); color:#8a5a00; border-color:#ffe2a8}
+    .status-red{background:var(--red-soft); color:#a12622; border-color:#ffd2cf}
+    .diagnosis-title{font-size:24px; margin:0 0 8px; letter-spacing:-.02em}
+    .diagnosis-text,.impact-line{line-height:1.56}
+    .action-plan{display:grid; gap:10px}
+    .action-step{
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fcfdff;
+      padding:12px 14px;
+      line-height:1.5;
+    }
+    .action-step strong{display:block; margin-bottom:4px}
+    .selling-grid{
+      display:grid; grid-template-columns:1fr 1fr; gap:18px;
+    }
+    .price-box{
+      background:linear-gradient(135deg,var(--primary),#5c9cff);
+      color:#fff;
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .price-box .tag{
+      display:inline-block;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.22);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+    .price-box .big{
+      font-size:48px; font-weight:900; line-height:1; margin:8px 0 10px;
+      letter-spacing:-.04em;
+    }
+    ul.clean{
+      margin:10px 0 0 0; padding-left:18px;
+    }
+    ul.clean li{margin:8px 0; line-height:1.5}
+    .footer-note{
+      color:var(--muted); font-size:13px; text-align:center; margin:18px 0 30px;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,.app-layout,.selling-grid,.info-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 680px){
+      .form-grid,.summary-grid,.mini-grid{grid-template-columns:1fr}
+      .hero-card,.card,.mockup,.price-box{padding:18px}
+      .container{width:min(100% - 14px, 1180px)}
+      .logo{font-size:26px}
+      .mini-big{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container hero">
+    <div class="hero-grid">
+      <section class="hero-card">
+        <div class="logo">
+          <div class="logo-icon">⛽</div>
+          <div class="logo-text"><span class="a">Ordena</span><span class="b">-T</span></div>
+        </div>
+        <h1>Ordénate antes que el mes te desordene</h1>
+        <p>
+          Una herramienta simple, chilena y directa para ordenar los gastos del hogar, calcular cuánto te pega el alza del combustible
+          y convertir ese golpe en un plan realista de ahorro.
+        </p>
+        <div class="hero-badges">
+          <div class="badge">Hecho para familias en Chile</div>
+          <div class="badge">Diagnóstico del mes</div>
+          <div class="badge">Plan automático de ahorro</div>
+          <div class="badge">Listo para celular</div>
+        </div>
+        <div class="price-strip">
+          <div class="price">Precio lanzamiento: $990</div>
+          <div class="muted" style="color:#dfe9ff">Pago único · acceso inmediato</div>
+        </div>
+        <div class="cta-row">
+          <a href="#app" class="btn btn-primary">Probar Ordena-T</a>
+          <a href="#venta" class="btn btn-secondary">Ver propuesta de venta</a>
+        </div>
+      </section>
+
+      <section class="mockup">
+        <div class="phone">
+          <div class="phone-top"></div>
+          <div class="phone-screen">
+            <div class="screen-brand"><span class="a">Ordena</span><span class="b">-T</span></div>
+            <div class="mini-pill mini-red">Mes ajustado</div>
+            <div class="mini-card">
+              <div class="muted" style="font-size:13px;">Diagnóstico del mes</div>
+              <div class="mini-big">Te faltan $48.000 para cerrar el mes</div>
+              <div class="muted">El alza del combustible te está afectando más de lo que parece.</div>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-metric"><small>Impacto combustible</small><strong>$68.000</strong></div>
+              <div class="mini-metric"><small>Ajustes posibles</small><strong>$73.000</strong></div>
+              <div class="mini-metric"><small>Resultado</small><strong>Vuelves a equilibrio</strong></div>
+              <div class="mini-metric"><small>Plan</small><strong>3 acciones simples</strong></div>
+            </div>
+            <button class="btn btn-blue" style="width:100%; margin-top:14px;">Ordenar mi mes</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="info-grid">
+      <section class="card info-card">
+        <div class="kicker">Problema real</div>
+        <h3>La gente no sabe el número exacto, pero sí sabe cuánto le echa al auto</h3>
+        <p>Por eso la app traduce hábitos reales del hogar a cifras mensuales más claras. Menos planilla, más vida real.</p>
+      </section>
+      <section class="card info-card">
+        <div class="kicker">Resultado claro</div>
+        <h3>No solo calcula: interpreta</h3>
+        <p>Te dice si el mes está saludable, ajustado o en riesgo; cuánto te falta y por dónde conviene empezar a ordenar.</p>
+      </section>
+      <section class="card info-card">
+        <div class="kicker">Acción concreta</div>
+        <h3>Plan recomendado automático</h3>
+        <p>Ordena los ajustes con más impacto y te arma una ruta simple para recuperar equilibrio o llegar a tu meta de ahorro.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="container section" id="app">
+    <div class="app-layout">
+      <div class="stack">
+        <section class="card">
+          <h2>1) Datos del hogar</h2>
+          <p class="sub">No necesitas saber cada número exacto. Basta con una aproximación razonable. Ordena-T hará los cálculos mensuales por ti.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="income">Ingreso mensual del hogar</label>
+              <input id="income" type="number" min="0" step="1000" placeholder="Ej: 1500000" />
+            </div>
+            <div class="field">
+              <label for="homePeople">Personas del hogar</label>
+              <input id="homePeople" type="number" min="1" step="1" placeholder="Ej: 3 o 4" />
+            </div>
+          </div>
+
+          <h3 style="margin:20px 0 10px; font-size:18px;">Gastos fijos mensuales del hogar</h3>
+          <div class="soft-box" style="margin-bottom:14px;">Completa lo que pagas todos los meses. El total se calcula automáticamente.</div>
+          <div class="form-grid">
+            <div class="field"><label for="rentMortgage">Arriendo o dividendo</label><input id="rentMortgage" type="number" min="0" step="1000" placeholder="Ej: 350000" /></div>
+            <div class="field"><label for="electricity">Luz</label><input id="electricity" type="number" min="0" step="1000" placeholder="Ej: 45000" /></div>
+            <div class="field"><label for="water">Agua</label><input id="water" type="number" min="0" step="1000" placeholder="Ej: 18000" /></div>
+            <div class="field"><label for="gas">Gas</label><input id="gas" type="number" min="0" step="1000" placeholder="Ej: 22000" /></div>
+            <div class="field"><label for="internet">Internet</label><input id="internet" type="number" min="0" step="1000" placeholder="Ej: 22000" /></div>
+            <div class="field"><label for="phone">Telefonía</label><input id="phone" type="number" min="0" step="1000" placeholder="Ej: 18000" /></div>
+            <div class="field"><label for="school">Colegio / jardín / mensualidades</label><input id="school" type="number" min="0" step="1000" placeholder="Ej: 70000" /></div>
+            <div class="field"><label for="health">Salud / medicamentos / previsión extra</label><input id="health" type="number" min="0" step="1000" placeholder="Ej: 40000" /></div>
+            <div class="field"><label for="debts">Créditos / cuotas / deudas</label><input id="debts" type="number" min="0" step="1000" placeholder="Ej: 120000" /></div>
+            <div class="field"><label for="otherFixed">Otros gastos fijos</label><input id="otherFixed" type="number" min="0" step="1000" placeholder="Ej: 30000" /></div>
+            <div class="field full"><label for="fixedExpenses">Total gastos fijos mensuales</label><input id="fixedExpenses" class="readonly" type="number" readonly placeholder="Se calcula automáticamente" /></div>
+          </div>
+
+          <h3 style="margin:20px 0 10px; font-size:18px;">Alimentación del hogar</h3>
+          <div class="tip-box" style="margin-bottom:14px;">Si compras una vez por semana, pon ese valor. Ordena-T lo transforma en gasto mensual aproximado.</div>
+          <div class="form-grid">
+            <div class="field"><label for="supermarketWeekly">Supermercado semanal</label><input id="supermarketWeekly" type="number" min="0" step="1000" placeholder="Ej: 85000" /></div>
+            <div class="field"><label for="marketWeekly">Feria / verdulería semanal</label><input id="marketWeekly" type="number" min="0" step="1000" placeholder="Ej: 18000" /></div>
+            <div class="field"><label for="bakeryWeekly">Panadería / almacén semanal</label><input id="bakeryWeekly" type="number" min="0" step="1000" placeholder="Ej: 12000" /></div>
+            <div class="field"><label for="meatWeekly">Carnicería / pollo / pescado semanal</label><input id="meatWeekly" type="number" min="0" step="1000" placeholder="Ej: 20000" /></div>
+            <div class="field full"><label for="foodExpenses">Total alimentación mensual</label><input id="foodExpenses" class="readonly" type="number" readonly placeholder="Se calcula automáticamente" /></div>
+          </div>
+
+          <h3 style="margin:20px 0 10px; font-size:18px;">Combustible y transporte</h3>
+          <div class="tip-box" style="margin-bottom:14px;">La mayoría no sabe los litros exactos del mes, pero sí cuánto le echa por semana. Aquí la app hace el resto.</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fuelType">Tipo de combustible</label>
+              <select id="fuelType">
+                <option value="bencinas">Bencinas</option>
+                <option value="diesel">Diésel</option>
+              </select>
+            </div>
+            <div class="field"><label for="weeklyFuelSpend">Cuánto le echas por semana</label><input id="weeklyFuelSpend" type="number" min="0" step="1000" placeholder="Ej: 30000" /></div>
+            <div class="field"><label for="currentFuelPrice">Precio actual por litro</label><input id="currentFuelPrice" type="number" min="0" step="1" placeholder="Ej: 1390" /></div>
+            <div class="field"><label for="fuelIncrease">Alza por litro esperada</label><input id="fuelIncrease" type="number" min="0" step="1" placeholder="Ej: 350 o 570" /></div>
+            <div class="field"><label for="monthlyLiters">Consumo mensual estimado en litros</label><input id="monthlyLiters" class="readonly" type="number" readonly placeholder="Se calcula automáticamente" /></div>
+            <div class="field"><label for="otherExpenses">Otros gastos variables mensuales</label><input id="otherExpenses" type="number" min="0" step="1000" placeholder="Ej: locomoción, ocio, extras" /></div>
+            <div class="field full"><label for="savingGoal">Meta de ahorro mensual deseada</label><input id="savingGoal" type="number" min="0" step="1000" placeholder="Ej: 100000" /></div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-blue" onclick="calculateBudget()">Calcular plan familiar</button>
+            <button class="btn btn-soft" onclick="loadDemo()">Cargar ejemplo Chile</button>
+            <button class="btn btn-danger" onclick="resetAll()">Limpiar</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>2) Gastos ajustables</h2>
+          <p class="sub">Aquí está el corazón de la app: detectar pequeños o medianos gastos que sí puedes ordenar sin ahogar a la familia.</p>
+
+          <div class="tip-box" style="margin-bottom:14px;">
+            <strong>Idea clave:</strong> muchas veces el problema no es un solo gasto grande, sino varios gastos chicos repetidos durante el mes.
+          </div>
+
+          <div class="btn-row" style="margin-top:0; margin-bottom:14px;">
+            <button class="btn btn-soft" onclick="loadSuggestedSavings()">Cargar sugerencias típicas</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="expenseName">Nombre del ajuste</label>
+              <input id="expenseName" type="text" placeholder="Ej: colaciones fuera de casa" />
+            </div>
+            <div class="field">
+              <label for="expenseAmount">Monto mensual reducible</label>
+              <input id="expenseAmount" type="number" min="0" step="1000" placeholder="Ej: 25000" />
+            </div>
+            <div class="field">
+              <label for="expenseCategory">Categoría</label>
+              <select id="expenseCategory">
+                <option value="Hogar">Hogar</option>
+                <option value="Alimentación">Alimentación</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Suscripciones">Suscripciones</option>
+                <option value="Compras impulsivas">Compras impulsivas</option>
+                <option value="Escolar">Escolar</option>
+                <option value="Ocio">Ocio</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="expensePriority">Prioridad</label>
+              <select id="expensePriority">
+                <option value="Alta">Alta</option>
+                <option value="Media">Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="expenseDetail">Detalle del ajuste</label>
+              <input id="expenseDetail" type="text" placeholder="Ej: pedir delivery solo 1 vez por semana en vez de 3" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-blue" onclick="addSavingItem()">Agregar ajuste</button>
+          </div>
+          <div id="savingList" class="list"></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <h2>Resumen del mes</h2>
+          <div class="summary-grid">
+            <div class="metric">
+              <small>Saldo antes del alza</small>
+              <strong id="beforeBalance">$0</strong>
+            </div>
+            <div class="metric">
+              <small>Impacto mensual combustible</small>
+              <strong id="fuelImpact">$0</strong>
+            </div>
+            <div class="metric">
+              <small>Saldo después del alza</small>
+              <strong id="afterBalance">$0</strong>
+            </div>
+            <div class="metric">
+              <small>Ajustes posibles</small>
+              <strong id="possibleSavings">$0</strong>
+            </div>
+            <div class="metric">
+              <small>Ahorro proyectado</small>
+              <strong id="projectedSavings">$0</strong>
+            </div>
+            <div class="metric">
+              <small>Cumplimiento de meta</small>
+              <strong id="goalStatus">0%</strong>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div id="goalBar" class="progress-fill"></div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Diagnóstico del mes</h2>
+          <div class="status-box">
+            <div id="statusPill" class="status-pill status-yellow">Mes en observación</div>
+            <h3 id="diagnosisTitle" class="diagnosis-title">Completa tus datos para ver tu diagnóstico</h3>
+            <div id="diagnosisText" class="diagnosis-text">
+              Aquí aparecerá una lectura clara de tu situación: cuánto te golpea el alza, si el mes queda en riesgo y qué ajustes conviene aplicar primero.
+            </div>
+            <div id="impactLine" class="impact-line"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Plan recomendado para ti</h2>
+          <p class="sub">La app ordena automáticamente los ajustes con mayor impacto para ayudarte a compensar el alza del combustible o acercarte a tu meta de ahorro.</p>
+          <div id="actionPlan" class="action-plan">
+            <div class="action-step">
+              <strong>Aún no hay plan generado</strong>
+              Ingresa datos y agrega o carga gastos ajustables para ver recomendaciones concretas.
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Alerta país</h2>
+          <div class="danger-box">
+            Cuando sube fuerte el combustible, el golpe no queda solo en el estanque: también presiona alimentación, transporte escolar, fletes y compras del mes.
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section" id="venta">
+    <div class="selling-grid">
+      <section class="card">
+        <div class="kicker">Propuesta de venta</div>
+        <h2>Ordena-T</h2>
+        <p class="sub">Ordena tus gastos antes que el mes te desordene.</p>
+        <p style="line-height:1.6; margin:0;">
+          La bencina sube. El diésel sube. Y nadie te dice cuánto te afecta realmente al mes.
+          Ordena-T te muestra en menos de dos minutos cuánto estás gastando, cuánto te golpea el alza y qué ajustes puedes hacer hoy para recuperar equilibrio.
+        </p>
+        <ul class="clean">
+          <li>Diagnóstico del mes claro y directo.</li>
+          <li>Plan automático de ahorro.</li>
+          <li>Cálculo real basado en tu vida, no en una planilla fría.</li>
+          <li>Enfoque 100% familiar y chileno.</li>
+        </ul>
+      </section>
+
+      <section class="price-box">
+        <div class="tag">Precio lanzamiento</div>
+        <div class="big">$990</div>
+        <div style="line-height:1.55; max-width:420px;">
+          Ideal para vender como herramienta digital simple, de acceso inmediato y alto valor percibido.
+        </div>
+        <ul class="clean" style="margin-top:14px;">
+          <li>Pago único.</li>
+          <li>Diseño responsive.</li>
+          <li>Listo para mostrarse en celular.</li>
+          <li>Con diagnóstico + plan de acción.</li>
+        </ul>
+        <div class="cta-row">
+          <a href="#app" class="btn btn-primary">Ver la app</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="footer-note">Tus datos quedan guardados solo en este navegador con almacenamiento local.</div>
+  </div>
+
+  <script>
+    const state = {
+      savingItems: JSON.parse(localStorage.getItem('ordenaT_savingItems') || '[]')
+    };
+
+    function formatCLP(value) {
+      return new Intl.NumberFormat('es-CL', {
+        style: 'currency',
+        currency: 'CLP',
+        maximumFractionDigits: 0
+      }).format(Number(value || 0));
+    }
+
+    function getNum(id) {
+      return Number(document.getElementById(id).value || 0);
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function saveInputs() {
+      const ids = [
+        'income','homePeople','rentMortgage','electricity','water','gas','internet','phone','school','health','debts','otherFixed',
+        'fixedExpenses','supermarketWeekly','marketWeekly','bakeryWeekly','meatWeekly','foodExpenses','fuelType','weeklyFuelSpend',
+        'monthlyLiters','currentFuelPrice','fuelIncrease','otherExpenses','savingGoal'
+      ];
+      const values = {};
+      ids.forEach(id => values[id] = document.getElementById(id).value);
+      localStorage.setItem('ordenaT_budgetInputs', JSON.stringify(values));
+    }
+
+    function loadInputs() {
+      const saved = JSON.parse(localStorage.getItem('ordenaT_budgetInputs') || '{}');
+      Object.keys(saved).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = saved[id];
+      });
+    }
+
+    function saveSavingItems() {
+      localStorage.setItem('ordenaT_savingItems', JSON.stringify(state.savingItems));
+    }
+
+    function renderSavingItems() {
+      const box = document.getElementById('savingList');
+      box.innerHTML = '';
+      if (!state.savingItems.length) {
+        box.innerHTML = '<div class="item"><div><div class="item-title">Aún no hay ajustes creados</div><div class="item-sub">Ejemplo: reducir delivery, ordenar snacks, bajar una suscripción o agrupar salidas en auto.</div></div></div>';
+        return;
+      }
+
+      state.savingItems.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.innerHTML = `
+          <div>
+            <div class="item-title">${escapeHtml(item.name)}</div>
+            <div class="item-sub">Categoría: <strong>${escapeHtml(item.category || 'General')}</strong> · Prioridad: <strong>${escapeHtml(item.priority || 'Media')}</strong></div>
+            ${item.detail ? `<div class="item-sub" style="margin-top:6px;">${escapeHtml(item.detail)}</div>` : ''}
+          </div>
+          <div class="item-right">
+            ${formatCLP(item.amount)}
+            <div style="margin-top:8px;">
+              <button class="btn btn-danger" style="padding:8px 10px; font-size:13px;" onclick="removeSavingItem(${index})">Eliminar</button>
+            </div>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function calculateAutoFields() {
+      const fixedExpenses =
+        getNum('rentMortgage') + getNum('electricity') + getNum('water') + getNum('gas') +
+        getNum('internet') + getNum('phone') + getNum('school') + getNum('health') +
+        getNum('debts') + getNum('otherFixed');
+
+      const foodExpenses =
+        (getNum('supermarketWeekly') + getNum('marketWeekly') + getNum('bakeryWeekly') + getNum('meatWeekly')) * 4;
+
+      const weeklyFuelSpend = getNum('weeklyFuelSpend');
+      const currentFuelPrice = getNum('currentFuelPrice');
+      const monthlyLiters = currentFuelPrice > 0 ? (weeklyFuelSpend * 4) / currentFuelPrice : 0;
+
+      document.getElementById('fixedExpenses').value = Math.round(fixedExpenses);
+      document.getElementById('foodExpenses').value = Math.round(foodExpenses);
+      document.getElementById('monthlyLiters').value = monthlyLiters ? monthlyLiters.toFixed(1) : '';
+    }
+
+    function buildAdvice(data) {
+      const { income, beforeBalance, afterBalance, extraFuelImpact, possibleSavings, projectedSavings, savingGoal } = data;
+
+      if (income <= 0) {
+        return 'Todavía faltan datos. Parte por ingresar el ingreso mensual del hogar para construir el plan.';
+      }
+
+      const impactRate = income > 0 ? (extraFuelImpact / income) * 100 : 0;
+      const messages = [];
+
+      if (afterBalance < 0) {
+        messages.push(`<strong>Situación delicada:</strong> después del alza del combustible el hogar queda en rojo por <strong>${formatCLP(Math.abs(afterBalance))}</strong>.`);
+      } else if (afterBalance <= 50000) {
+        messages.push(`<strong>Margen muy estrecho:</strong> después del alza quedas con solo <strong>${formatCLP(afterBalance)}</strong> libres.`);
+      } else {
+        messages.push(`<strong>Situación controlable:</strong> todavía queda un margen de <strong>${formatCLP(afterBalance)}</strong> después del alza.`);
+      }
+
+      if (impactRate >= 8) {
+        messages.push(`El alza del combustible representa un impacto alto: <strong>${impactRate.toFixed(1)}%</strong> del ingreso mensual del hogar.`);
+      } else if (impactRate >= 4) {
+        messages.push(`El impacto del combustible ya es relevante: <strong>${impactRate.toFixed(1)}%</strong> del ingreso mensual.`);
+      } else {
+        messages.push(`El impacto directo del combustible es moderado: <strong>${impactRate.toFixed(1)}%</strong> del ingreso mensual.`);
+      }
+
+      if (possibleSavings > 0) {
+        messages.push(`Con los ajustes propuestos podrías recuperar <strong>${formatCLP(possibleSavings)}</strong> al mes.`);
+      } else {
+        messages.push('Aún no has definido recortes. Agrega gastos ajustables para proteger el presupuesto.');
+      }
+
+      if (savingGoal > 0) {
+        if (projectedSavings >= savingGoal) {
+          messages.push(`La meta de ahorro de <strong>${formatCLP(savingGoal)}</strong> sí se puede cumplir con el plan actual.`);
+        } else {
+          messages.push(`Para cumplir tu meta de <strong>${formatCLP(savingGoal)}</strong>, todavía faltan <strong>${formatCLP(savingGoal - projectedSavings)}</strong>.`);
+        }
+      } else {
+        messages.push('Tip: define una meta de ahorro mensual para que la app te diga exactamente cuánto te falta.');
+      }
+
+      const weeklyFuelSpend = getNum('weeklyFuelSpend');
+      if (weeklyFuelSpend > 0) {
+        messages.push(`Tu carga semanal estimada es de <strong>${formatCLP(weeklyFuelSpend)}</strong>, lo que ayuda a traducir el gasto en combustible a una cifra mensual más realista para la familia.`);
+      }
+
+      if (beforeBalance > 0 && afterBalance < beforeBalance) {
+        messages.push('Recomendación práctica: el primer recorte debería cubrir al menos el golpe extra del combustible, para que la subida no te coma el ahorro del mes.');
+      }
+
+      return messages.map(m => `<div style="margin-bottom:10px;">• ${m}</div>`).join('');
+    }
+
+    function renderDiagnosis(data) {
+      const { income, afterBalance, extraFuelImpact, possibleSavings, projectedSavings, savingGoal, advice } = data;
+      const shortfallToZero = Math.max(0, Math.abs(afterBalance));
+      const shortfallToGoal = Math.max(0, savingGoal - projectedSavings);
+
+      let statusClass = 'status-yellow';
+      let statusText = 'Mes ajustado';
+      let title = 'Tu presupuesto necesita orden, pero todavía se puede corregir';
+      let summary = '';
+
+      if (income <= 0) {
+        title = 'Completa tus datos para ver tu diagnóstico';
+        summary = 'Con tu ingreso, gastos del hogar, alimentación y combustible, la app te dirá en segundos si el mes está saludable, ajustado o en riesgo.';
+      } else if (afterBalance < 0) {
+        statusClass = 'status-red';
+        statusText = 'Mes en riesgo';
+        title = `Te faltan ${formatCLP(shortfallToZero)} para cerrar el mes sin quedar en rojo`;
+        summary = 'El alza del combustible te está presionando fuerte. Hoy el mes queda negativo y necesitas aplicar ajustes concretos para recuperar equilibrio.';
+      } else if (afterBalance <= 80000 || (savingGoal > 0 && projectedSavings < savingGoal)) {
+        statusClass = 'status-yellow';
+        statusText = 'Mes ajustado';
+        title = savingGoal > 0 && shortfallToGoal > 0
+          ? `Te faltan ${formatCLP(shortfallToGoal)} para cumplir tu meta de ahorro`
+          : `Cierras el mes con poco margen: ${formatCLP(afterBalance)}`;
+        summary = 'No estás en rojo, pero el mes está frágil. Un par de gastos chicos repetidos pueden comerse el margen rápidamente.';
+      } else {
+        statusClass = 'status-green';
+        statusText = 'Mes saludable';
+        title = `Vas bien: proyectas ${formatCLP(projectedSavings)} de ahorro`;
+        summary = 'Tu presupuesto resiste el alza y además mantiene capacidad de ahorro. La meta ahora es sostener el orden del mes.';
+      }
+
+      const pill = document.getElementById('statusPill');
+      pill.className = `status-pill ${statusClass}`;
+      pill.textContent = statusText;
+      document.getElementById('diagnosisTitle').textContent = title;
+      document.getElementById('diagnosisText').innerHTML = `${summary}<div style="margin-top:10px;">${advice}</div>`;
+
+      let impactMessage = '';
+      if (extraFuelImpact > 0) {
+        impactMessage = `El alza del combustible agrega aproximadamente <strong>${formatCLP(extraFuelImpact)}</strong> a tu mes.`;
+        if (possibleSavings > 0) {
+          impactMessage += ` Con tus ajustes actuales podrías compensar <strong>${formatCLP(possibleSavings)}</strong>.`;
+        }
+      } else {
+        impactMessage = 'Cuando ingreses el gasto semanal de combustible y el alza esperada, aquí verás el golpe mensual estimado.';
+      }
+      document.getElementById('impactLine').innerHTML = impactMessage;
+    }
+
+    function renderActionPlan(data) {
+      const { extraFuelImpact, projectedSavings, savingGoal, afterBalance } = data;
+      const planBox = document.getElementById('actionPlan');
+      const sortedItems = [...state.savingItems].sort((a, b) => Number(b.amount || 0) - Number(a.amount || 0));
+
+      if (!sortedItems.length) {
+        planBox.innerHTML = `
+          <div class="action-step">
+            <strong>Aún no hay plan generado</strong>
+            Carga sugerencias típicas o agrega ajustes manuales para que la app arme tu plan recomendado.
+          </div>
+        `;
+        return;
+      }
+
+      let target = 0;
+      if (afterBalance < 0) target = Math.abs(afterBalance);
+      else if (savingGoal > 0 && projectedSavings < savingGoal) target = savingGoal - projectedSavings;
+      else target = extraFuelImpact;
+      if (target <= 0) target = extraFuelImpact || Number(sortedItems[0].amount || 0);
+
+      let accumulated = 0;
+      const selected = [];
+      for (const item of sortedItems) {
+        selected.push(item);
+        accumulated += Number(item.amount || 0);
+        if (accumulated >= target || selected.length >= 3) break;
+      }
+
+      const header = `
+        <div class="action-step" style="background:#eef4ff; border-color:#d7e4ff;">
+          <strong>Objetivo del plan</strong>
+          ${target > 0
+            ? `Recuperar al menos <strong>${formatCLP(target)}</strong> este mes con acciones simples y realistas.`
+            : `Mantener tu presupuesto ordenado y proteger el ahorro del mes.`}
+        </div>
+      `;
+
+      const rows = selected.map((item, index) => `
+        <div class="action-step">
+          <strong>${index + 1}. ${escapeHtml(item.name)} — ${formatCLP(item.amount)}</strong>
+          ${item.detail ? `${escapeHtml(item.detail)}<br>` : ''}
+          <span style="color: var(--muted); font-size:13px;">Categoría: ${escapeHtml(item.category || 'General')} · Prioridad: ${escapeHtml(item.priority || 'Media')}</span>
+        </div>
+      `).join('');
+
+      const closing = `
+        <div class="action-step" style="background:#f7fcf8; border-color:#cfe8d5;">
+          <strong>Resultado estimado</strong>
+          Si aplicas este plan, podrías ordenar aproximadamente <strong>${formatCLP(accumulated)}</strong> durante el mes.
+        </div>
+      `;
+
+      planBox.innerHTML = header + rows + closing;
+    }
+
+    function calculateBudget() {
+      calculateAutoFields();
+      saveInputs();
+
+      const income = getNum('income');
+      const fixedExpenses = getNum('fixedExpenses');
+      const foodExpenses = getNum('foodExpenses');
+      const otherExpenses = getNum('otherExpenses');
+      const monthlyLiters = getNum('monthlyLiters');
+      const currentFuelPrice = getNum('currentFuelPrice');
+      const fuelIncrease = getNum('fuelIncrease');
+      const savingGoal = getNum('savingGoal');
+
+      const currentFuelCost = monthlyLiters * currentFuelPrice;
+      const extraFuelImpact = monthlyLiters * fuelIncrease;
+      const totalBaseExpenses = fixedExpenses + foodExpenses + otherExpenses + currentFuelCost;
+      const beforeBalance = income - totalBaseExpenses;
+      const afterBalance = beforeBalance - extraFuelImpact;
+      const possibleSavings = state.savingItems.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const projectedSavings = Math.max(0, afterBalance + possibleSavings);
+      const goalPercent = savingGoal > 0 ? Math.min(100, Math.round((projectedSavings / savingGoal) * 100)) : 0;
+
+      document.getElementById('beforeBalance').textContent = formatCLP(beforeBalance);
+      document.getElementById('fuelImpact').textContent = formatCLP(extraFuelImpact);
+      document.getElementById('afterBalance').textContent = formatCLP(afterBalance);
+      document.getElementById('possibleSavings').textContent = formatCLP(possibleSavings);
+      document.getElementById('projectedSavings').textContent = formatCLP(projectedSavings);
+      document.getElementById('goalStatus').textContent = savingGoal > 0 ? `${goalPercent}%` : 'Sin meta';
+      document.getElementById('goalBar').style.width = `${goalPercent}%`;
+
+      const advice = buildAdvice({
+        income, beforeBalance, afterBalance, extraFuelImpact,
+        possibleSavings, projectedSavings, savingGoal
+      });
+
+      renderDiagnosis({
+        income, beforeBalance, afterBalance, extraFuelImpact,
+        possibleSavings, projectedSavings, savingGoal, advice
+      });
+
+      renderActionPlan({ extraFuelImpact, projectedSavings, savingGoal, afterBalance });
+    }
+
+    function addSavingItem() {
+      const name = document.getElementById('expenseName').value.trim();
+      const amount = Number(document.getElementById('expenseAmount').value || 0);
+      const category = document.getElementById('expenseCategory').value;
+      const priority = document.getElementById('expensePriority').value;
+      const detail = document.getElementById('expenseDetail').value.trim();
+
+      if (!name || amount <= 0) {
+        alert('Ingresa un nombre y un monto válido para el ajuste.');
+        return;
+      }
+
+      state.savingItems.push({ name, amount, category, priority, detail });
+      saveSavingItems();
+      renderSavingItems();
+      document.getElementById('expenseName').value = '';
+      document.getElementById('expenseAmount').value = '';
+      document.getElementById('expenseCategory').value = 'Hogar';
+      document.getElementById('expensePriority').value = 'Alta';
+      document.getElementById('expenseDetail').value = '';
+      calculateBudget();
+    }
+
+    function removeSavingItem(index) {
+      state.savingItems.splice(index, 1);
+      saveSavingItems();
+      renderSavingItems();
+      calculateBudget();
+    }
+
+    function loadSuggestedSavings() {
+      state.savingItems = [
+        { name: 'Reducir delivery', amount: 30000, category: 'Alimentación', priority: 'Alta', detail: 'Pedir comida menos veces al mes y cocinar más en casa.' },
+        { name: 'Ordenar snacks y compras impulsivas', amount: 25000, category: 'Compras impulsivas', priority: 'Alta', detail: 'Armar lista cerrada y evitar compras chicas repetidas.' },
+        { name: 'Bajar una suscripción', amount: 12000, category: 'Suscripciones', priority: 'Media', detail: 'Eliminar o pausar una plataforma de streaming o app poco usada.' },
+        { name: 'Planificar compras del supermercado', amount: 20000, category: 'Hogar', priority: 'Alta', detail: 'Ir con lista, evitar reposiciones pequeñas y aprovechar una sola salida.' },
+        { name: 'Agrupar traslados en auto', amount: 18000, category: 'Transporte', priority: 'Alta', detail: 'Unir colegio, trámites y compras en menos recorridos semanales.' },
+        { name: 'Reducir colaciones compradas afuera', amount: 15000, category: 'Escolar', priority: 'Media', detail: 'Preparar colaciones desde la casa y definir monto semanal.' },
+        { name: 'Limitar salidas pagadas del fin de semana', amount: 25000, category: 'Ocio', priority: 'Media', detail: 'Reemplazar una salida pagada por panorama en casa o al aire libre.' }
+      ];
+      saveSavingItems();
+      renderSavingItems();
+      calculateBudget();
+    }
+
+    function loadDemo() {
+      document.getElementById('income').value = 1600000;
+      document.getElementById('homePeople').value = 4;
+      document.getElementById('rentMortgage').value = 350000;
+      document.getElementById('electricity').value = 45000;
+      document.getElementById('water').value = 18000;
+      document.getElementById('gas').value = 22000;
+      document.getElementById('internet').value = 22000;
+      document.getElementById('phone').value = 18000;
+      document.getElementById('school').value = 65000;
+      document.getElementById('health').value = 35000;
+      document.getElementById('debts').value = 120000;
+      document.getElementById('otherFixed').value = 25000;
+      document.getElementById('supermarketWeekly').value = 85000;
+      document.getElementById('marketWeekly').value = 18000;
+      document.getElementById('bakeryWeekly').value = 12000;
+      document.getElementById('meatWeekly').value = 20000;
+      document.getElementById('fuelType').value = 'diesel';
+      document.getElementById('weeklyFuelSpend').value = 40000;
+      document.getElementById('currentFuelPrice').value = 1120;
+      document.getElementById('fuelIncrease').value = 570;
+      document.getElementById('otherExpenses').value = 150000;
+      document.getElementById('savingGoal').value = 120000;
+
+      state.savingItems = [
+        { name: 'Reducir delivery', amount: 30000, category: 'Alimentación', priority: 'Alta', detail: 'Bajar de 3 pedidos semanales a 1 pedido por semana.' },
+        { name: 'Ordenar snacks y compras impulsivas', amount: 25000, category: 'Compras impulsivas', priority: 'Alta', detail: 'Definir un tope semanal y comprar colaciones planificadas.' },
+        { name: 'Bajar una suscripción', amount: 12000, category: 'Suscripciones', priority: 'Media', detail: 'Eliminar una plataforma poco usada o compartir plan familiar.' },
+        { name: 'Planificar salidas en auto', amount: 18000, category: 'Transporte', priority: 'Alta', detail: 'Agrupar trámites y viajes para usar menos litros durante el mes.' }
+      ];
+
+      saveSavingItems();
+      renderSavingItems();
+      calculateBudget();
+    }
+
+    function resetAll() {
+      [
+        'income','homePeople','rentMortgage','electricity','water','gas','internet','phone','school','health','debts','otherFixed',
+        'fixedExpenses','supermarketWeekly','marketWeekly','bakeryWeekly','meatWeekly','foodExpenses',
+        'weeklyFuelSpend','monthlyLiters','currentFuelPrice','fuelIncrease','otherExpenses','savingGoal',
+        'expenseName','expenseAmount','expenseDetail'
+      ].forEach(id => document.getElementById(id).value = '');
+
+      document.getElementById('fuelType').value = 'bencinas';
+      document.getElementById('expenseCategory').value = 'Hogar';
+      document.getElementById('expensePriority').value = 'Alta';
+      state.savingItems = [];
+      saveSavingItems();
+      localStorage.removeItem('ordenaT_budgetInputs');
+      renderSavingItems();
+
+      document.getElementById('beforeBalance').textContent = '$0';
+      document.getElementById('fuelImpact').textContent = '$0';
+      document.getElementById('afterBalance').textContent = '$0';
+      document.getElementById('possibleSavings').textContent = '$0';
+      document.getElementById('projectedSavings').textContent = '$0';
+      document.getElementById('goalStatus').textContent = '0%';
+      document.getElementById('goalBar').style.width = '0%';
+
+      document.getElementById('statusPill').className = 'status-pill status-yellow';
+      document.getElementById('statusPill').textContent = 'Mes en observación';
+      document.getElementById('diagnosisTitle').textContent = 'Completa tus datos para ver tu diagnóstico';
+      document.getElementById('diagnosisText').textContent = 'Aquí aparecerá una lectura clara de tu situación: cuánto te golpea el alza, si el mes queda en riesgo y qué ajustes conviene aplicar primero.';
+      document.getElementById('impactLine').textContent = '';
+      document.getElementById('actionPlan').innerHTML = '<div class="action-step"><strong>Aún no hay plan generado</strong>Ingresa datos y agrega o carga gastos ajustables para ver recomendaciones concretas.</div>';
+    }
+
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', () => {
+        if (['expenseName','expenseAmount','expenseDetail'].includes(el.id)) return;
+        calculateBudget();
+      });
+      el.addEventListener('change', () => {
+        if (['expenseCategory','expensePriority'].includes(el.id)) return;
+        calculateBudget();
+      });
+    });
+
+    loadInputs();
+    renderSavingItems();
+    calculateBudget();
+  </script>
+</body>
+</html>
